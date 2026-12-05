@@ -22,7 +22,8 @@ fn reg(args: &[&str]) {
 
 pub fn first_run_setup(icon_png: &[u8]) {
     let icon = data_dir().join("icon.png");
-    if !icon.exists() {
+    // Rewritten when the app's icon changes, so notifications show the new one
+    if std::fs::read(&icon).ok().as_deref() != Some(icon_png) {
         let _ = std::fs::write(&icon, icon_png);
     }
     #[cfg(windows)]

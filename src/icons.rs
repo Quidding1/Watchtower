@@ -58,6 +58,7 @@ pub enum Ico {
     All,
     Shield,
     Robux,
+    Tower,
 }
 
 // ── Drawing helpers ────────────────────────────────────────────
@@ -364,6 +365,17 @@ pub fn paint(p: &Painter, c: Pos2, size: f32, ico: Ico, col: Color32) {
                 let b = pts[(i + 1) % 10];
                 pen.poly(&[(0.0, 0.5), a, b], true);
             }
+        }
+        Ico::Tower => {
+            // Roof, cabin with a lit window, legs with a brace, ground
+            pen.poly(&[(-5.0, -3.6), (5.0, -3.6), (0.0, -7.6)], true);
+            pen.rect((-3.8, -3.6), (3.8, 0.6), 1.0, false);
+            pen.rect((-2.2, -2.4), (2.2, -0.6), 0.6, true);
+            pen.l((-2.8, 0.6), (-4.6, 7.0));
+            pen.l((2.8, 0.6), (4.6, 7.0));
+            pen.line((-3.2, 2.0), (3.9, 5.6), 1.1, col);
+            pen.line((3.2, 2.0), (-3.9, 5.6), 1.1, col);
+            pen.l((-6.5, 7.2), (6.5, 7.2));
         }
         Ico::Shield => {
             pen.poly(&[(0.0, -7.0), (6.0, -4.6), (5.4, 1.8), (0.0, 7.0), (-5.4, 1.8), (-6.0, -4.6)], false);

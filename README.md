@@ -1,4 +1,8 @@
-# Watchtower
+<p align="center">
+  <img src="assets/icon.png" width="128" alt="Watchtower icon">
+</p>
+
+<h1 align="center">Watchtower</h1>
 
 Personal Windows app that watches Roblox and Discord accounts and sends a Windows notification when something changes. Built with Rust and egui. Everything it saves stays on your PC.
 

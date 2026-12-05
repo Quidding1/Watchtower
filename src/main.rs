@@ -900,7 +900,7 @@ impl App {
             ui.horizontal(|ui| {
                 // Logo drawn in a box as tall as the bar, so it lines up with the title
                 let (r, _) = ui.allocate_exact_size(egui::vec2(22.0, 30.0), Sense::hover());
-                icons::paint(&ui.painter_at(r), r.center(), 18.0, icons::Ico::Radar, theme::accent());
+                icons::paint(&ui.painter_at(r), r.center(), 19.0, icons::Ico::Tower, theme::accent());
                 ui.add(egui::Label::new(RichText::new("Watchtower").size(16.0).strong().color(theme::accent())).selectable(false));
                 // Window buttons on the far right, Settings cog just before them
                 ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
@@ -3492,7 +3492,7 @@ impl App {
         let mut changed = false;
         {
             ui.label(RichText::new("Settings").size(24.0).strong());
-            ui.label(RichText::new("Everything saves by itself as you change it.").small().color(theme::muted()));
+            ui.label(RichText::new(format!("Watchtower {}  ·  everything saves by itself as you change it.", env!("CARGO_PKG_VERSION"))).small().color(theme::muted()));
             ui.add_space(8.0);
             tab_strip(
                 ui,
